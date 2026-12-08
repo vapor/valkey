@@ -25,7 +25,7 @@ import Valkey
 import Vapor
 import VaporValkey
 
-let valkeyClient = ValkeyClient(.hostname("localhost"), logger: .current)
+let valkeyClient = ValkeyClient(.hostname("localhost"))
 
 let app = try Application(
     services: .init(
