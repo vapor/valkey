@@ -32,7 +32,7 @@ extension Application.ServiceOptionType where Service == any Cache {
 }
 
 /// A cache driver for Vapor that uses Valkey as the backend.
-public struct ValkeyCache: Cache {
+struct ValkeyCache: Cache {
     private let client: any ValkeyClientProtocol
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
@@ -43,19 +43,19 @@ public struct ValkeyCache: Cache {
     ///   - client: The Valkey client or connection to use for cache operations.
     ///   - decoder: The JSON decoder to use for decoding cached values.
     ///   - encoder: The JSON encoder to use for encoding cached values.
-    public init(client: any ValkeyClientProtocol, decoder: JSONDecoder = JSONDecoder(), encoder: JSONEncoder = JSONEncoder()) {
+    init(client: any ValkeyClientProtocol, decoder: JSONDecoder = JSONDecoder(), encoder: JSONEncoder = JSONEncoder()) {
         self.client = client
         self.decoder = decoder
         self.encoder = encoder
     }
 
-    public func get<T>(_ key: String, as type: T.Type) async throws -> T? where T: Decodable & Sendable {
+    func get<T>(_ key: String, as type: T.Type) async throws -> T? where T: Decodable & Sendable {
         try await self.client.get(.init(key)).map { result in
             try self.decoder.decode(T.self, from: Data(result))
         }
     }
 
-    public func set<T>(
+    func set<T>(
         _ key: String,
         to value: T?,
         expiresIn expirationTime: CacheExpirationTime?

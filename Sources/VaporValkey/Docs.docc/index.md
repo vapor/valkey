@@ -36,9 +36,7 @@ For more information about Vapor's session system, see [Sessions](https://docs.v
 ### Sessions
 
 - ``Vapor/Application/ServiceOptionType/valkey(_:decoder:encoder:keyPrefix:)``
-- ``ValkeySessions``
 
 ### Cache
 
 - ``Vapor/Application/ServiceOptionType/valkey(_:decoder:encoder:)``
-- ``ValkeyCache``
