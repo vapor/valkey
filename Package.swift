@@ -15,7 +15,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/valkey-io/valkey-swift.git", from: "1.0.0"),
-        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.4", traits: []),
+        .package(url: "https://github.com/vapor/vapor.git", from: "5.0.0-beta.6", traits: []),
     ],
     targets: [
         .target(

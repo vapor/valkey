@@ -20,12 +20,11 @@ This library provides Valkey/Redis drivers for [Vapor](https://github.com/vapor/
 Create a Valkey client or connection (any type conforming to [`ValkeyClientProtocol`](https://swiftpackageindex.com/valkey-io/valkey-swift/documentation/valkey/valkeyclientprotocol)) and use it to configure the application's cache and session driver:
 
 ```swift
-import Logging
 import Valkey
 import Vapor
 import VaporValkey
 
-let valkeyClient = ValkeyClient(.hostname("localhost"), logger: .current)
+let valkeyClient = ValkeyClient(.hostname("localhost"))
 
 let app = try Application(
     services: .init(
