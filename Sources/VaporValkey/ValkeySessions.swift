@@ -35,7 +35,7 @@ extension Application.ServiceOptionType where Service == any SessionDriver {
 }
 
 /// A session driver for Vapor that uses Valkey as the backend.
-public struct ValkeySessions: SessionDriver {
+struct ValkeySessions: SessionDriver {
     private let client: any ValkeyClientProtocol
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
@@ -49,7 +49,7 @@ public struct ValkeySessions: SessionDriver {
     ///   - decoder: The JSON decoder to use for decoding session data.
     ///   - encoder: The JSON encoder to use for encoding session data.
     ///   - keyPrefix: The prefix to use for session keys in Valkey.
-    public init(
+    init(
         client: any ValkeyClientProtocol,
         decoder: JSONDecoder = JSONDecoder(),
         encoder: JSONEncoder = JSONEncoder(),
@@ -61,7 +61,7 @@ public struct ValkeySessions: SessionDriver {
         self.keyPrefix = keyPrefix
     }
 
-    public func createSession(_ data: SessionData, for request: Request) async throws -> SessionID {
+    func createSession(_ data: SessionData, for request: Request) async throws -> SessionID {
         let sessionID = Self.generateID()
         let key = self.makeKey(sessionID: sessionID)
 
@@ -69,18 +69,18 @@ public struct ValkeySessions: SessionDriver {
         return sessionID
     }
 
-    public func readSession(_ sessionID: SessionID, for request: Request) async throws -> SessionData? {
+    func readSession(_ sessionID: SessionID, for request: Request) async throws -> SessionData? {
         try await self.client.get(.init(self.makeKey(sessionID: sessionID))).map { result in
             try self.decoder.decode(SessionData.self, from: Data(result))
         }
     }
 
-    public func updateSession(_ sessionID: SessionID, to data: SessionData, for request: Request) async throws -> SessionID {
+    func updateSession(_ sessionID: SessionID, to data: SessionData, for request: Request) async throws -> SessionID {
         try await self.client.set(.init(self.makeKey(sessionID: sessionID)), value: self.encoder.encode(data))
         return sessionID
     }
 
-    public func deleteSession(_ sessionID: SessionID, for request: Request) async throws {
+    func deleteSession(_ sessionID: SessionID, for request: Request) async throws {
         try await self.client.del(keys: [.init(self.makeKey(sessionID: sessionID))])
     }
 
