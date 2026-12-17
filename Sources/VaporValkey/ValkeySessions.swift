@@ -61,7 +61,7 @@ struct ValkeySessions: SessionDriver {
         self.keyPrefix = keyPrefix
     }
 
-    func createSession(_ data: SessionData, for request: Request) async throws -> SessionID {
+    func createSession(_ data: SessionData) async throws -> SessionID {
         let sessionID = Self.generateID()
         let key = self.makeKey(sessionID: sessionID)
 
@@ -69,18 +69,18 @@ struct ValkeySessions: SessionDriver {
         return sessionID
     }
 
-    func readSession(_ sessionID: SessionID, for request: Request) async throws -> SessionData? {
+    func readSession(_ sessionID: SessionID) async throws -> SessionData? {
         try await self.client.get(.init(self.makeKey(sessionID: sessionID))).map { result in
             try self.decoder.decode(SessionData.self, from: Data(result))
         }
     }
 
-    func updateSession(_ sessionID: SessionID, to data: SessionData, for request: Request) async throws -> SessionID {
+    func updateSession(_ sessionID: SessionID, to data: SessionData) async throws -> SessionID {
         try await self.client.set(.init(self.makeKey(sessionID: sessionID)), value: self.encoder.encode(data))
         return sessionID
     }
 
-    func deleteSession(_ sessionID: SessionID, for request: Request) async throws {
+    func deleteSession(_ sessionID: SessionID) async throws {
         try await self.client.del(keys: [.init(self.makeKey(sessionID: sessionID))])
     }
 
